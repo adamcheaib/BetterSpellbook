@@ -121,7 +121,7 @@ public class BetterSpellbookPlugin extends Plugin {
 	@Override
 	protected void shutDown()
 	{
-		clearReoderMenus();
+		clearReorderMenus();
 		clientThread.invokeLater(this::reinitializeSpellbook);
 	}
 
@@ -149,7 +149,7 @@ public class BetterSpellbookPlugin extends Plugin {
 		log.debug("Reset spellbook");
 	}
 
-	private void clearReoderMenus()
+	private void clearReorderMenus()
 	{
 		menuManager.removeManagedCustomMenu(FIXED_MAGIC_TAB_LOCK);
 		menuManager.removeManagedCustomMenu(RESIZABLE_MAGIC_TAB_LOCK);
@@ -161,7 +161,7 @@ public class BetterSpellbookPlugin extends Plugin {
 
 	private void refreshReorderMenus()
 	{
-		clearReoderMenus();
+		clearReorderMenus();
 		if (reordering)
 		{
 			menuManager.addManagedCustomMenu(FIXED_MAGIC_TAB_LOCK, e -> reordering(false));
@@ -238,12 +238,13 @@ public class BetterSpellbookPlugin extends Plugin {
 			log.debug("Set {} to {}", client.getItemDefinition(spellbook.getIntValue(order[fromIdx])).getStringValue(ParamID.SPELL_NAME), toIdx);
 			setPosition(spellbookId, spellbook.getIntValue(order[fromIdx]), toIdx);
 
+			// If "Swap Mode" in config is on, just swap the places of the spells.
 			if (spellbookConfig.swapMode())
 			{
 				setPosition(spellbookId, spellbook.getIntValue(order[fromIdx]), toIdx);
 				setPosition(spellbookId, spellbook.getIntValue(order[toIdx]), fromIdx);
 			}
-			else
+			else // Otherwise re-order
 			{
 				if (fromIdx < toIdx)
 				{
